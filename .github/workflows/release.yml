@@ -52,6 +52,7 @@ jobs:
         with:
           name: packages
           path: dist/
+          retention-days: 1
 
   # Install each package on a clean system and run the game from it.
   test-deb:
