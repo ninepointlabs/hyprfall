@@ -73,10 +73,12 @@ jobs:
       - name: Check
         run: packaging/appimage/test.sh "dist/hyprfall-${{ steps.what.outputs.version }}-x86_64.AppImage"
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: appimage
           path: dist/hyprfall-*-x86_64.AppImage*
           if-no-files-found: error
+          retention-days: 1
 
   # Only for a hand-run backfill; release.yml publishes the AppImage itself.
   upload:
